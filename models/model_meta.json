@@ -1,0 +1,51 @@
+{
+  "model_name": "churn_logreg",
+  "model_version": "1.0",
+  "training_date": "2026-12-10",
+  "sklearn_version": "1.7.0",
+  "test_pr_auc": 0.73,
+  "test_f1": 0.489,
+  "threshold": 0.5,
+  "task": "бинарная классификация оттока клиентов",
+  "algorithm": "LogisticRegression",
+  "hyperparameters": {
+    "C": 0.1,
+    "class_weight": "balanced",
+    "solver": "liblinear",
+    "max_iter": 1000
+  },
+  "raw_input_columns": [
+    "order_frequency_week",
+    "avg_order_value",
+    "app_opens_per_week",
+    "app_crashes_last_month",
+    "total_spent_last_week",
+    "review_rating_last_10",
+    "review_rating_last_1",
+    "subscription_status",
+    "phone_type",
+    "geo_location"
+  ],
+  "created_features": {
+    "total_spent_last_week_sqrt": "np.sqrt(df['total_spent_last_week'].clip(lower=0))",
+    "avg_order_value_sqrt": "np.sqrt(df['avg_order_value'].clip(lower=0))",
+    "app_opens_per_week_r2": "df['app_opens_per_week'] ** 2",
+    "app_crashes_last_month_r2": "df['app_crashes_last_month'] ** 2"
+  },
+  "model_input_columns": [
+    "order_frequency_week",
+    "avg_order_value",
+    "avg_order_value_sqrt",
+    "app_opens_per_week",
+    "app_opens_per_week_r2",
+    "app_crashes_last_month",
+    "app_crashes_last_month_r2",
+    "total_spent_last_week_sqrt",
+    "total_spent_last_week",
+    "review_rating_last_10",
+    "review_rating_last_1",
+    "subscription_status",
+    "phone_type",
+    "geo_location"
+  ]
+}
