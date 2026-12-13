@@ -1,7 +1,7 @@
 {
   "model_name": "churn_logreg",
   "model_version": "1.0",
-  "training_date": "2026-12-11",
+  "training_date": "2026-12-13",
   "sklearn_version": "1.7.0",
   "test_pr_auc": 0.7275405639156598,
   "test_f1": 0.6210526315789474,

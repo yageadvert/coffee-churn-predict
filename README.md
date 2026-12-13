@@ -36,7 +36,7 @@ coffee-churn-predict/
 
 ## Подготовка данных
 
-- Удалено 814 дубликатов по всем признакам, кроме `userid`.
+- Удалено 414 дубликатов по всем признакам, кроме `userid`.
 - Отрицательные значения в признаках, где они невозможны, заменены нулями.
 - Удалены два экстремальных выброса по `total_spent_last_month` и `total_spent_last_week`.
 - Пропуски заполняются внутри пайплайна: медианой для числовых и модой для категориальных признаков.
@@ -61,21 +61,31 @@ coffee-churn-predict/
 ## Ключевые результаты
 Кросс-валидация на train/val:
 
-| Модель | PR-AUC | F1 |
-|---|---|---|
-| Dummy | 0.060 | 0.000 |
-| LogReg v1 | 0.648 | 0.432 |
-| LogReg v2 | 0.684 | 0.479 |
-| LogReg v3 (C=0.1) | 0.685 | 0.477 |
+| Модель                                                                                | PR-AUC       | F1           |
+| ------------------------------------------------------------------------------------- | ------------ | ------------ |
+| Dummy                                                                                 | 0.06 ± 0.0   | 0.0 ± 0.0    |
+| LogReg_v1 (base)                                                                      | 0.62 ± 0.05  | 0.425 ± 0.01 |
+| LogReg_v2 (new_features)                                                              | 0.669 ± 0.04 | 0.469 ± 0.02 |
+| LogReg_v3 (new_features+geo_bin)                                                      | 0.665 ± 0.04 | 0.47 ± 0.03  |
+| LogReg_v4 (new_features+geo_bin+del_feat)                                             | 0.666 ± 0.04 | 0.47 ± 0.02  |
+| LogReg_v5 (new_features+geo_bin+del_feat+del_other_feat)                              | 0.679 ± 0.04 | 0.483 ± 0.02 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=0.01+class_weight=None)     | 0.676 ± 0.04 | 0.486 ± 0.06 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=0.1+class_weight=None)      | 0.688 ± 0.04 | 0.558 ± 0.06 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=1+class_weight=None)        | 0.688 ± 0.04 | 0.573 ± 0.05 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=10+class_weight=None)       | 0.689 ± 0.04 | 0.576 ± 0.05 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=0.01+class_weight=balanced) | 0.685 ± 0.04 | 0.47 ± 0.02  |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=0.1+class_weight=balanced)  | 0.682 ± 0.04 | 0.485 ± 0.02 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=1+class_weight=balanced)    | 0.679 ± 0.04 | 0.483 ± 0.02 |
+| LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=10+class_weight=balanced)   | 0.679 ± 0.04 | 0.484 ± 0.02 |
 
-Финальная оценка на отложенном тесте (порог 0.5):
+Финальная оценка на отложенном тесте (порог 0.5) для модели LogReg_v6 (new_features+geo_bin+del_feat+del_other_feat+C=10+class_weight=None):
 
 | Метрика | Значение |
 |---|---|
-| PR-AUC | 0.730 |
-| F1 (класс 1) | 0.489 |
-| Precision (класс 1) | 0.341 |
-| Recall (класс 1) | 0.867 |
+| PR-AUC | 0.728 |
+| F1 (класс 1) | 0.621 |
+| Precision (класс 1) | 0.843 |
+| Recall (класс 1) | 0.492 |
 
 
 ## Как запустить проект
